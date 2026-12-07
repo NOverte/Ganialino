@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <link rel="stylesheet" href="./styleHome.css">
+    <link rel="stylesheet" href="../shared/console.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MPM32 Web</title>
 </head>
@@ -23,14 +24,53 @@
     <!-- Общий контейнер для расположения верхних блоков -->
     <main class="boxes-container">
 
-        <!-- Переход в терминал -->
-        <div class="boxToTerminal">
-            <a href="../Terminal/TerminalPage.html" class="transition" title="Перейти в терминал MPM32">
-                <img src="../image/Terminal.png" alt="Интерфейс терминала MPM32" class="terminal-img">
-                <div class="transition-overlay">
-                    <span>Открыть терминал →</span>
+        <!-- Мини-консоль: рабочая консоль как на TerminalPage.
+             Кнопка ⛶ справа внизу открывает TerminalPage на весь экран;
+             вывод, история команд и скорость сохраняются и восстанавливаются. -->
+        <div class="mini-console-wrap">
+            <div class="panel mini-console">
+                <div class="panel-head">
+                    <h2>Консоль</h2>
+                    <div class="panel-tools">
+                        <div id="homeConnection" class="connection" data-state="disconnected" role="status" aria-live="polite">
+                            <span class="dot" aria-hidden="true"></span>
+                            <strong id="homeConnectionText">Не подключено</strong>
+                            <span id="homeConnectionDetail" class="connection-detail"></span>
+                        </div>
+                        <button id="homeConnectBtn" class="btn primary" type="button">Подключить</button>
+                        <label class="inline-field">
+                            <span>Скорость</span>
+                            <select id="homeBaudSelect">
+                                <option>1200</option>
+                                <option>2400</option>
+                                <option>4800</option>
+                                <option selected>9600</option>
+                                <option>19200</option>
+                                <option>38400</option>
+                                <option>57600</option>
+                                <option>115200</option>
+                            </select>
+                        </label>
+                        <button id="homeClearBtn" class="btn ghost" type="button">Очистить</button>
+                    </div>
                 </div>
-            </a>
+
+                <div id="homeTerminal" class="terminal">
+                    <div id="homeOutput" class="output" role="log" aria-label="Вывод консоли"></div>
+                    <form id="homeInputForm" class="input-line" autocomplete="off">
+                        <label for="homeCmd" class="prompt">&gt;</label>
+                        <input id="homeCmd" type="text" spellcheck="false" autocomplete="off" autocapitalize="off"
+                               placeholder="Команда для устройства или /help">
+                        <a class="console-expand" href="../Terminal/TerminalPage.html#console"
+                           title="Открыть консоль на весь экран" aria-label="Открыть консоль на весь экран">⛶</a>
+                    </form>
+                </div>
+
+                <p class="hint">
+                    Команды с <kbd>/</kbd> выполняются в консоли, остальной текст уходит на устройство.
+                    <kbd>↑</kbd><kbd>↓</kbd> — история, <kbd>Ctrl</kbd>+<kbd>L</kbd> — очистить.
+                </p>
+            </div>
         </div>
     </main>
 
@@ -116,6 +156,7 @@
         </div>
     </section>
 
+    <script src="../shared/console.js"></script>
     <script src="./scriptHome.js"></script>
 </body>
 </html>

@@ -1,7 +1,21 @@
 document.addEventListener("DOMContentLoaded", () => {
-    // Анимация увеличения при наведении для всех карточек
+    // Запускаем тот же рабочий терминал, что используется на TerminalPage.
+    window.MPM32Console.createConsole({
+        connection: document.getElementById('homeConnection'),
+        connectionText: document.getElementById('homeConnectionText'),
+        connectionDetail: document.getElementById('homeConnectionDetail'),
+        connectBtn: document.getElementById('homeConnectBtn'),
+        baudSelect: document.getElementById('homeBaudSelect'),
+        clearBtn: document.getElementById('homeClearBtn'),
+        terminal: document.getElementById('homeTerminal'),
+        output: document.getElementById('homeOutput'),
+        form: document.getElementById('homeInputForm'),
+        input: document.getElementById('homeCmd')
+    });
+
+    // Анимация увеличения при наведении для карточек (не для самой консоли).
     const interactiveCards = document.querySelectorAll(
-        '.StudyMaterial, .transition, .capabilities, .action-btn, .feature-card'
+        '.StudyMaterial, .capabilities, .action-btn, .feature-card'
     );
 
     interactiveCards.forEach(card => {

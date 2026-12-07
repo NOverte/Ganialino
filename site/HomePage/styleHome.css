@@ -75,14 +75,84 @@ header {
     padding: 0 40px;
 }
 
-.boxToTerminal {
+/* Мини-консоль вместо скриншота терминала */
+.mini-console-wrap {
     flex: 2;
+    width: 100%;
+    max-width: 1360px;
     display: flex;
     justify-content: center;
-    align-items: center;
+    align-items: stretch;
 }
 
-.transition, .action-btn, .feature-card {
+.mini-console {
+    flex: 1;
+    width: 100%;
+    height: min(680px, 70vh);
+    min-height: 440px;
+}
+
+.mini-console .panel-head {
+    gap: 8px 14px;
+}
+
+.mini-console .panel-tools {
+    justify-content: flex-end;
+}
+
+@media (max-width: 760px) {
+    .boxes-container {
+        padding: 0 16px;
+    }
+
+    .mini-console {
+        height: 62vh;
+        min-height: 420px;
+    }
+
+    .mini-console .panel-head {
+        align-items: flex-start;
+    }
+
+    .mini-console .panel-tools {
+        justify-content: flex-start;
+        gap: 8px;
+    }
+
+    .mini-console .connection-detail {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .mini-console {
+        min-height: 390px;
+    }
+
+    .mini-console .panel-tools {
+        width: 100%;
+    }
+
+    .mini-console .panel-tools .connection {
+        flex: 1 1 100%;
+    }
+
+    .mini-console .panel-head {
+        padding: 9px 10px;
+    }
+
+    .mini-console .output,
+    .mini-console .input-line {
+        padding-left: 10px;
+        padding-right: 10px;
+    }
+
+    .mini-console .hint {
+        padding: 7px 10px;
+    }
+}
+
+.action-btn, .feature-card {
     background-color: #9e006f;
     font-family: inherit;
     border: 4px solid #440e34;
@@ -107,55 +177,6 @@ header {
     height: 440px;
     width: 100%;
     max-width: 340px;
-}
-
-/* Центральный блок со скриншотом терминала */
-.transition {
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 0;
-    overflow: hidden;
-    height: 680px;
-    width: 100%;
-    max-width: 1360px;
-    background-color: #2b001d;
-}
-
-.terminal-img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top left;
-    display: block;
-    transition: filter 0.3s ease;
-}
-
-/* Плашка перехода при наведении на скриншот */
-.transition-overlay {
-    position: absolute;
-    inset: 0;
-    background: rgba(68, 14, 52, 0.55);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-}
-
-.transition-overlay span {
-    background-color: #9e006f;
-    border: 3px solid #ff8fdd;
-    color: #ffffff;
-    padding: 16px 32px;
-    font-size: 22px;
-    font-weight: bold;
-    border-radius: 8px;
-}
-
-.transition:hover .transition-overlay {
-    opacity: 1;
 }
 
 /* Общий стиль секций */
